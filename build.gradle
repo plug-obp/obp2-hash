@@ -1,13 +1,25 @@
-version='1.0.0'
-apply plugin: 'java'
-apply plugin: 'maven-publish'
+plugins {
+    id 'java'
+    id 'maven-publish'
+}
+
+group = 'org.obpcdl'
+version = '2.0.0'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(23)
+    }
+}
 
 repositories {
     mavenCentral()
-    maven { url "${OBP2ReadOnlyMavenRepository}" }
+    maven { url = "${OBP2ReadOnlyMavenRepository}" }
 }
 
-compileJava.options.encoding = 'UTF-8'
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
 
 publishing {
     repositories {
@@ -18,12 +30,12 @@ publishing {
     }
     publications {
         jar(MavenPublication) {
-            groupId = 'fr.ensta-bretagne'
+            groupId = 'org.obpcdl'
             from components.java
         }
     }
 }
 
 dependencies {
-    testCompile group: 'junit', name: 'junit', version: '4.7'
+    testImplementation 'junit:junit:4.13.2'
 }
