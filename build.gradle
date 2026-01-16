@@ -23,14 +23,13 @@ tasks.withType(JavaCompile).configureEach {
 
 publishing {
     repositories {
+        mavenLocal()
         maven {
-            // change to point to your repo, e.g. http://my.org/repo
             url = "${OBP2PublishMavenRepository}"
         }
     }
     publications {
         jar(MavenPublication) {
-            groupId = 'org.obpcdl'
             from components.java
         }
     }
